@@ -1,0 +1,502 @@
+/* ============================= */
+/* 🎨 Variables (Colors + Fonts) */
+/* ============================= */
+:root {
+  --color-gold: #f7a00acb;
+  --color-beige: #c16b081f;
+  --color-dark: #1a1a1a;
+  --font-primary: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ============================= */
+/* 🌍 Global Styles              */
+/* ============================= */
+body {
+  font-family: var(--font-primary);
+  background-color: var(--color-beige);
+  color: var(--color-dark);
+  margin: 0;
+  padding: 0;
+}
+
+#wrapper {
+  min-height: 100vh;
+}
+
+/* ============================= */
+/* 📱 Responsive Collapsible Sidebar */
+/* ============================= */
+@media (max-width: 991px) {
+  #sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    background-color: var(--color-beige);
+    border-bottom: 1px solid #ddd;
+    border-right: none;
+    z-index: 999;
+  }
+
+  /* إخفاء العنوان والشعار */
+  .sidebar-header {
+    display: none;
+  }
+
+  /* زر القائمة */
+  #menu-toggle {
+    display: block;
+  }
+
+  /* الروابط الافتراضية مخفية */
+  .components {
+    display: none;
+    flex-direction: column;
+    text-align: center;
+    background: var(--color-beige);
+    padding: 1rem 0;
+    border-top: 1px solid #ddd;
+  }
+
+  /* لما تتفتح */
+  .components.show {
+    display: flex;
+  }
+
+  .components li {
+    margin: 0.5rem 0;
+  }
+
+  .components li a {
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+  }
+
+  /* الفوتر مخفي */
+  .sidebar-footer {
+    display: none;
+  }
+
+  /* تعديل المحتوى */
+  #page-content-wrapper {
+    margin-left: 0;
+    margin-top: 70px;
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 575px) {
+  .components li a {
+    font-size: 0.9rem;
+    padding: 0.4rem 0.8rem;
+  }
+}
+
+/* ============================= */
+/* 📌 Sidebar                   */
+/* ============================= */
+#sidebar {
+  width: 250px;
+  min-height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: var(--color-beige);
+  border-right: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem 0;
+}
+
+.sidebar-header img {
+  max-width: 150px;
+}
+
+.components {
+  padding-left: 0;
+  list-style: none;
+}
+
+.components li {
+  margin: 1rem 0;
+}
+
+.components li a {
+  color: var(--color-dark);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 1.5rem;
+  display: block;
+  border-radius: 20px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.components li.active a,
+.components li a:hover {
+  background-color: var(--color-gold);
+  color: white;
+}
+
+.sidebar-footer {
+  padding: 0 1.5rem;
+  margin-bottom: 1rem;
+}
+
+/* ============================= */
+/* 🔘 Buttons                   */
+/* ============================= */
+.btn-gold {
+  background-color: var(--color-gold);
+  color: white;
+  border: none;
+  transition: background-color 0.3s ease;
+}
+
+.btn-gold:hover,
+.btn-gold:focus {
+  background-color: #a07f44;
+  color: white;
+}
+
+.btn-outline-gold {
+  color: var(--color-gold);
+  border: 2px solid var(--color-gold);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-outline-gold:hover,
+.btn-outline-gold:focus {
+  background-color: var(--color-gold);
+  color: white;
+}
+
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  padding: 0;
+  font-size: 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================= */
+/* 📄 Page Content Wrapper       */
+/* ============================= */
+#page-content-wrapper {
+  margin-left: 250px;
+  padding: 2rem;
+}
+
+/* ============================= */
+/* 🏠 Header (Hero Section)      */
+/* ============================= */
+#hero {
+  background: #fff;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+#hero h1 {
+  font-weight: 700;
+  color: #222;
+}
+
+#hero .highlight {
+  color: #d4af37; /* Gold color */
+}
+
+#hero p {
+  font-size: 1.2rem;
+  color: #555;
+}
+
+/* Floating Animation */
+.floating-img {
+  animation: float 5s ease-in-out infinite;
+  max-width: 450px;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* Buttons */
+.btn-gold {
+  background: #d4af37;
+  color: #fff;
+  border-radius: 30px;
+  padding: 10px 25px;
+  font-weight: 600;
+  border: none;
+  transition: 0.3s;
+}
+
+.btn-gold:hover {
+  background: #b9962f;
+  transform: translateY(-3px);
+}
+
+.btn-outline-dark {
+  border-radius: 30px;
+  padding: 10px 25px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-outline-dark:hover {
+  background: #222;
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+/* Decorative subtle circles */
+#hero::before,
+#hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  z-index: 0;
+}
+
+#hero::before {
+  width: 300px;
+  height: 300px;
+  background: rgba(212, 175, 55, 0.15);
+  top: -80px;
+  right: -80px;
+}
+
+#hero::after {
+  width: 200px;
+  height: 200px;
+  background: rgba(34, 34, 34, 0.08);
+  bottom: -60px;
+  left: -60px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .floating-img {
+    max-width: 300px;
+    margin-top: 20px;
+  }
+}
+/* 💬 Chat Button */
+.chat-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: var(--color-gold);
+  border: none;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  color: white;
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.3s ease;
+  z-index: 1000;
+}
+
+.chat-button:hover {
+  background-color: #a07f44;
+}
+
+/* ============================= */
+/* 📱 Responsive Styles          */
+/* ============================= */
+@media (max-width: 991.98px) {
+  #sidebar {
+    position: relative;
+    width: 100%;
+    min-height: auto;
+    border-right: none;
+    border-bottom: 1px solid #ddd;
+    flex-direction: row;
+    justify-content: center;
+    padding: 0.5rem 0;
+  }
+
+  .sidebar-header {
+    display: none;
+  }
+
+  .components {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .components li {
+    margin: 0;
+  }
+
+  #page-content-wrapper {
+    margin-left: 0;
+    padding: 1rem;
+  }
+
+  .image-circle img {
+    max-width: 250px;
+  }
+
+  .circle-border {
+    width: 280px;
+    height: 280px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .btn-gold,
+  .btn-outline-gold {
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .image-circle img {
+    max-width: 200px;
+  }
+
+  .circle-border {
+    width: 230px;
+    height: 230px;
+  }
+}
+
+/* ============================= */
+/* 🖼️ Sections Styling           */
+/* ============================= */
+section {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+h2 {
+  font-weight: 700;
+  color: var(--color-dark);
+  border-bottom: 3px solid var(--color-gold);
+  display: inline-block;
+  padding-bottom: 0.3rem;
+  margin-bottom: 2rem;
+}
+#about .about-content h2 {
+  font-size: 2.2rem;
+}
+#about .about-content p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+#about ul li {
+  font-size: 1rem;
+}
+
+/* ============================= */
+/* 🛍️ Services / Categories      */
+/* ============================= */
+.service-card {
+  transition: all 0.3s ease-in-out;
+  background: #fff;
+}
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+.service-card .icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #f8f9fa;
+}
+
+/* ============================= */
+/* 📸 Gallery Section            */
+/* ============================= */
+/* ================= Gallery Overlay ================= */
+/* ===== Gallery Section ===== */
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.gallery-item img {
+  width: 100%;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+.gallery-item .overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  top: 0;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover .overlay {
+  opacity: 1;
+}
+
+/* Carousel indicators (dots) */
+.carousel-indicators [data-bs-target] {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--color-gold);
+}
+
+.carousel-indicators .active {
+  background-color: #000;
+}
+
+/* ============================= */
+/* 📬 Contact Form               */
+/* ============================= */
+#contact h2 {
+  color: #222;
+}
+.btn-gold {
+  background: #d4af37;
+  color: #fff;
+  border-radius: 30px;
+  padding: 10px 20px;
+  font-weight: 600;
+  transition: 0.3s;
+  border: none;
+}
+.btn-gold:hover {
+  background: #b9962f;
+  transform: translateY(-3px);
+}
